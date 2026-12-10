@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+          content="Generate individual student marksheets from bulk university or college result PDFs.">
+    <title>Generate Marksheet · Result Predictor</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}?v=3">
+    <style>
+        /* Core layout & theme alignment with index.html */
+        :root {
+            color-scheme: dark;
+            --bg: #080d1b;
+            --panel: #111b31;
+            --border: #273651;
+            --text: #edf4ff;
+            --muted: #9aabc5;
+            --cyan: #38d9f5;
+            --purple: #a78bfa;
+            --green: #4adea5;
+            --red: #fb7185;
+            --radius: 20px;
+            --shadow: 0 18px 55px #00000035;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            background:
+                radial-gradient(ellipse at 12% 0%, #15345b80 0%, transparent 35%),
+                radial-gradient(ellipse at 92% 18%, #542d8270 0%, transparent 32%),
+                var(--bg);
+            color: var(--text);
+        }
+
+        .site-header {
+            min-height: 82px;
+            padding: 18px clamp(20px, 5vw, 76px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: #080d1bd9;
+            border-bottom: 1px solid #ffffff12;
+            backdrop-filter: blur(18px);
+            text-align: left;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text);
+            font-size: 19px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border: 1px solid #38d9f56b;
+            border-radius: 14px;
+            color: var(--cyan);
+            background: linear-gradient(135deg, #12384b, #27234d);
+        }
+
+        .header-tag {
+            padding: 7px 13px;
+            border: 1px solid #a78bfa4a;
+            border-radius: 999px;
+            color: #d1c2ff;
+            background: #a78bfa12;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .hero {
+            max-width: 790px;
+            margin: 0 auto 38px;
+            text-align: center;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            font-size: 15px;
+            font-weight: 400;
+        }
+
+        .hero h1 {
+            margin: 14px 0 12px;
+            font-size: clamp(32px, 5vw, 52px);
+            line-height: 1.12;
+            letter-spacing: -1.5px;
+            font-weight: 850;
+            background: linear-gradient(100deg, #ffffff 15%, #ffffff 55%, #ffffff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent !important;
+        }
+
+        .hero > p {
+            max-width: 610px;
+            margin: 0 auto;
+            color: var(--muted) !important;
+            font-size: 16px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 24px;
+        }
+
+        .section-icon {
+            flex: 0 0 43px;
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border: 1px solid #38d9f53b;
+            border-radius: 13px;
+            background: #38d9f512;
+            color: var(--cyan);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .primary-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            min-height: 51px;
+            margin-top: 6px;
+            padding: 13px 20px;
+            border: 0;
+            border-radius: 12px;
+            color: #06121e;
+            background: linear-gradient(100deg, var(--cyan), #83edfa);
+            font: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 25px #38d9f526;
+        }
+
+        .primary-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px #38d9f53d;
+        }
+
+        .alert {
+            max-width: 1100px;
+            margin: 0 auto 24px;
+            padding: 18px 20px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--panel);
+        }
+
+        .alert-error {
+            border-color: #fb718554;
+            background: #451d2b60;
+        }
+
+        .alert-error strong {
+            color: #fda4af !important;
+        }
+
+        .steps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            padding: 0;
+            margin: 18px 0 0;
+            list-style: none;
+        }
+
+        .steps-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+        }
+
+        .step-number {
+            flex: 0 0 30px;
+            width: 30px;
+            height: 30px;
+            display: grid;
+            place-items: center;
+            border: 1px solid #a78bfa45;
+            border-radius: 9px;
+            background: #a78bfa12;
+            color: #c7b6ff;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .site-footer {
+            margin-top: 56px;
+            padding: 25px 12px 10px;
+            border-top: 1px solid #ffffff12;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <a class="brand-logo-left" href="{{ url_for('home') }}"
+           aria-label="Student Result Predictor home">
+            <img
+                src="{{ url_for('static', filename='images/RP&MG_logo.png') }}"
+                alt="Result Predictor &amp; Marksheet Generator"
+                class="header-brand-logo"
+            >
+        </a>
+
+        <nav class="header-nav" aria-label="Primary navigation">
+            <a class="nav-link" href="{{ url_for('home') }}">
+                Predict Result
+            </a>
+            <a class="nav-link nav-link-accent active" href="{{ url_for('marksheet') }}">
+                Generate Marksheet
+            </a>
+        </nav>
+    </header>
+
+    <main class="page-container">
+        <section class="hero">
+            <span class="eyebrow">AUTOMATED RESULT EXTRACTION</span>
+            <h1>Generate Marksheet</h1>
+            <p>
+                Upload a bulk university or college result PDF and enter a
+                Student PRN / Seat No. to extract and format an individual marksheet.
+            </p>
+        </section>
+
+        {% if error %}
+        <div class="alert alert-error" role="alert">
+            <strong>Validation Error</strong>
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+
+        {% if success_message %}
+        <div class="alert alert-success" role="status">
+            <strong>Input Verified</strong>
+            <p>{{ success_message }}</p>
+        </div>
+        {% endif %}
+
+        <div class="content-grid">
+            <section class="card form-card" aria-labelledby="marksheet-form-title">
+                <div class="section-heading">
+                    <span class="section-icon" aria-hidden="true">01</span>
+                    <div>
+                        <h2 id="marksheet-form-title">Result PDF &amp; Student Lookup</h2>
+                        <p>Provide the bulk result document and target student identifier.</p>
+                    </div>
+                </div>
+
+                <form id="marksheet-form"
+                      class="marksheet-form"
+                      action="{{ url_for('marksheet') }}"
+                      method="POST"
+                      enctype="multipart/form-data"
+                      novalidate>
+
+                    <div class="form-group">
+                        <label for="result_pdf">
+                            Bulk Result PDF Upload (.pdf)
+                            <span style="color: var(--cyan);">*</span>
+                        </label>
+                        <input
+                            type="file"
+                            id="result_pdf"
+                            name="result_pdf"
+                            class="file-input-box"
+                            accept=".pdf,application/pdf"
+                            required>
+                        <p class="field-help">
+                            Upload the official CR Report / bulk semester result PDF file.
+                        </p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prn">
+                            Student PRN / Seat No.
+                            <span style="color: var(--cyan);">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="prn"
+                            name="prn"
+                            placeholder="e.g. 2421331245012"
+                            value="{{ prn }}"
+                            autocomplete="off"
+                            required>
+                        <p class="field-help">
+                            Enter the exact PRN or Seat Number as listed in the bulk result PDF.
+                        </p>
+                    </div>
+
+                    <p id="marksheet-client-error"
+                       class="field-help"
+                       style="color: #fda4af !important; font-weight: 700; display: none;"
+                       role="alert"></p>
+
+                    <button class="primary-button" id="generate-marksheet-btn" type="submit">
+                        <span>Generate Marksheet</span>
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </form>
+            </section>
+
+            <aside class="side-column">
+                <section class="card info-card">
+                    <h2>How it works</h2>
+                    <ol class="steps-list">
+                        <li>
+                            <span class="step-number">1</span>
+                            <div>
+                                <strong>Upload Bulk PDF</strong>
+                                <p>Select the college or university bulk result ledger (.pdf).</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="step-number">2</span>
+                            <div>
+                                <strong>Enter PRN / Seat No.</strong>
+                                <p>Specify the individual student ID to locate their subject marks.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="step-number">3</span>
+                            <div>
+                                <strong>Generate &amp; Export</strong>
+                                <p>Preview the formatted semester marksheet and download or print.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </section>
+            </aside>
+        </div>
+
+        <footer class="site-footer">
+            <p>Result Predictor · Student Marksheet Generator</p>
+            <p>Local offline processing. Existing ML Result Predictor remains separate.</p>
+        </footer>
+    </main>
+
+    <script>
+        (function () {
+            const form = document.getElementById("marksheet-form");
+            const fileInput = document.getElementById("result_pdf");
+            const prnInput = document.getElementById("prn");
+            const errorBox = document.getElementById("marksheet-client-error");
+
+            function showError(msg) {
+                errorBox.textContent = msg;
+                errorBox.style.display = "block";
+            }
+
+            form.addEventListener("submit", function (event) {
+                errorBox.style.display = "none";
+                const file = fileInput.files && fileInput.files[0];
+                const prn = prnInput.value.trim();
+
+                if (!file) {
+                    event.preventDefault();
+                    showError("Please select a Bulk Result PDF (.pdf) before submitting.");
+                    fileInput.focus();
+                    return;
+                }
+
+                if (!file.name.toLowerCase().endsWith(".pdf")) {
+                    event.preventDefault();
+                    showError("Only .pdf files are supported.");
+                    fileInput.focus();
+                    return;
+                }
+
+                if (!prn) {
+                    event.preventDefault();
+                    showError("Please enter a Student PRN / Seat No.");
+                    prnInput.focus();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

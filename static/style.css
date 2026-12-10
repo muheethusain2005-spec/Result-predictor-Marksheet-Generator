@@ -1,0 +1,629 @@
+
+/* =========================================
+   RESULT PREDICTOR - MODERN THEME
+   Frontend styling only
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #080d1b;
+    --panel: #111b31;
+    --text: #f8fafc;
+    --text-: #d1d9e6;
+    --muted: #b8c4d8;
+    --cyan: #38d9f5;
+    --purple: #c4b5fd;
+    --green: #4adea5;
+    --red: #fb7185;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #080d1b;
+    color: #f8fafc;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Header theme */
+header,
+.site-header {
+    background: linear-gradient(135deg, #142b4a, #167f83, #19a69a);
+    color: white;
+    padding: 34px 20px;
+    text-align: center;
+    box-shadow: 0 5px 20px #142b4a20;
+}
+
+header h1,
+.site-header h1 {
+    color: white;
+    margin: 0 0 8px;
+    letter-spacing: 0.4px;
+}
+
+header p,
+.site-header p {
+    color: #e1fffa;
+    margin: 0;
+}
+
+/* Main content area */
+main,
+.container {
+    max-width: 800px;
+    margin: 38px auto;
+    padding: 30px;
+    background: linear-gradient(145deg, #ffffff, #f4fbfc);
+    border: 1px solid #dbe9ef;
+    border-radius: 22px;
+    box-shadow: 0 12px 35px #203b5c14;
+}
+
+h1,
+h2 {
+    color: #142b4a;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+/* Form card theme */
+form {
+    background: linear-gradient(135deg, #e8f8f5, #eef3ff);
+    border: 1px solid #d5eae8;
+    border-radius: 17px;
+    padding: 24px;
+    margin-top: 20px;
+}
+
+label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #243b58;
+}
+
+/* Input fields */
+input,
+select {
+    display: block;
+    width: 100%;
+    padding: 13px 14px;
+    margin-top: 6px;
+    border: 1px solid #cbd9e7;
+    border-radius: 10px;
+    background: oklch(100% 0.00011 271.152);
+    color: #24334d;
+    font-family: inherit;
+    font-size: 16px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #168c86;
+    box-shadow: 0 0 0 4px #168c861c;
+}
+
+/* Predict button */
+button {
+    display: block;
+    width: 100%;
+    margin-top: 26px;
+    padding: 14px 18px;
+    background: linear-gradient(135deg, #168c86, #116d78);
+    color: #ffffff;
+    border: none;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 12px #168c8626;
+    transition: transform 0.2s ease, box-shadow 0.2s ease,
+                background 0.2s ease;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #11766f, #105765);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 17px #168c8633;
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Prediction result and study tips */
+.result,
+.result-card {
+    margin-top: 25px;
+    padding: 22px;
+    background: linear-gradient(135deg, #e1f8f2, #effaf8);
+    border: 1px solid #c6eae1;
+    border-left: 5px solid #168c86;
+    border-radius: 13px;
+    color: #173e43;
+    overflow-wrap: anywhere;
+}
+
+.result h2,
+.result-card h2 {
+    color: #116d68;
+}
+
+/* General links */
+a {
+    color: #117b83;
+}
+
+a:hover {
+    color: #104f64;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #536780;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    header,
+    .site-header {
+        padding: 26px 16px;
+    }
+
+    main,
+    .container {
+        margin: 18px 12px;
+        padding: 20px 16px;
+        border-radius: 16px;
+    }
+
+    form {
+        padding: 18px 14px;
+    }
+
+    input,
+    select {
+        font-size: 16px;
+    }
+}
+
+body {
+    background: #080d1b !important;
+    color: #ffffff !important;
+}
+
+h1, h2, h3, p, label, span, li {
+    color: #ffffff !important;
+    font-size: 15px;
+}
+
+/* FIX: Make all website text readable */
+body {
+    background: #080d1b !important;
+    color: #f8fafc !important;
+}
+
+/* Fix the hero section with a dark background */
+.hero {
+    background: #080d1b !important;
+    color: #f8fafc !important;
+}
+
+.hero h1,
+.hero h2,
+.hero p,
+.hero span,
+.hero .eyebrow,
+.hero .hero-note {
+    color: #f8fafc !important;
+}
+
+/* Keep cards dark and text bright */
+.card,
+.form-card,
+.info-card,
+.notice-card,
+.tips-card,
+.disclaimer-card,
+.results-section {
+    color: #f8fafc !important;
+}
+
+/* Fix labels and descriptions */
+label,
+p,
+li,
+small,
+.section-heading h2,
+.section-heading p,
+.info-card h3,
+.info-card p {
+    color: #e2e8f0 !important;
+}
+
+/* Keep form fields readable */
+input,
+select,
+textarea {
+    background: #080d1b !important;
+    color: #ffffff !important;
+    border-color: #526581 !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #cbd5e1 !important;
+    opacity: 1 !important;
+}
+
+/* Keep the main title bright */
+h1 {
+    color: #ffffff !important;
+}
+
+/* Result Predictor: restore dark layout and readable text */
+
+body {
+    background: #080d1b;
+    color: #f8fafc;
+}
+
+/* Keep the main page background dark */
+.page-container {
+    background: transparent;
+}
+
+/* Hero section */
+.hero {
+    background: transparent;
+    color: #f8fafc;
+}
+
+.hero h1,
+.hero p,
+.hero .eyebrow,
+.hero .hero-note {
+    color: #f8fafc;
+}
+
+/* Student information card */
+.form-card {
+    background: #111b31;
+    color: #f8fafc;
+}
+
+/* Make every question and its explanation readable */
+.form-card label,
+.form-card p,
+.form-card small,
+.form-card .form-group,
+.form-card .form-group span {
+    color: #e2e8f0;
+}
+
+/* Help text below each field */
+.form-card .form-group small,
+.form-card .form-group p {
+    color: #cbd5e1;
+}
+
+/* Input controls */
+.form-card input,
+.form-card select,
+.form-card textarea {
+    background: #080d1b;
+    color: #ffffff;
+    border: 1px solid #526581;
+}
+
+.form-card input::placeholder,
+.form-card textarea::placeholder {
+    color: #cbd5e1;
+    opacity: 1;
+}
+
+/* Side panel */
+.info-card {
+    background: #111b31;
+    color: #f8fafc;
+}
+
+.info-card h2,
+.info-card h3,
+.info-card p,
+.info-card li {
+    color: #e2e8f0;
+}
+
+/* Keep the page responsive */
+@media (max-width: 2000px) {
+    .page-container {
+        width: 100%;
+    }
+}
+
+/* Fix text visibility inside the student form */
+.form-card form,
+.form-card form label,
+.form-card form p,
+.form-card form small,
+.form-card form span,
+.form-card form li {
+    color: #172033 !important;
+}
+
+/* Make the four question labels dark and clear */
+.form-card form label {
+    color: #172033 !important;
+    font-weight: 700;
+}
+
+/* Make the explanations below each field readable */
+.form-card form small,
+.form-card form p,
+.form-card form li {
+    color: #334155 !important;
+}
+
+/* Keep input text readable */
+.form-card form input,
+.form-card form select,
+.form-card form textarea {
+    color: #ffffff !important;
+    background-color: #080d1b !important;
+}
+
+/* Keep placeholder text visible */
+.form-card form input::placeholder,
+.form-card form textarea::placeholder {
+    color: #cbd5e1 !important;
+    opacity: 1;
+}
+
+
+/* Center the content and remove the large outer frame */
+.page-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 28px 32px;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+}
+
+/* Keep the hero separate from the two cards */
+.hero {
+    width: 100%;
+    box-sizing: border-box;
+    border: none;
+    background: transparent;
+}
+
+/* Keep both cards completely inside the page width */
+.content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(300px, 0.9fr);
+    gap: 26px;
+    align-items: stretch;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Left card */
+.form-card {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    box-sizing: border-box;
+    padding: 26px;
+    border: 1px solid #38d9f5;
+    border-radius: 22px;
+    background: #111b31;
+}
+
+/* Right column and its cards */
+.side-column {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+    min-width: 0;
+}
+
+.info-card {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    box-sizing: border-box;
+    padding: 26px;
+    border: 1px solid #a78bfa;
+    border-radius: 22px;
+    background: #111b31;
+}
+
+/* Keep form controls within the left card */
+.form-card form {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.form-card input,
+.form-card select,
+.form-card textarea {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Smaller screens */
+@media (max-width: 850px) {
+    .page-container {
+        padding: 22px 18px;
+    }
+
+    .content-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 580px) {
+    .page-container {
+        padding: 16px 12px;
+    }
+
+    .form-card,
+    .info-card {
+        padding: 20px 16px;
+    }
+}
+/* =========================================
+   HEADER NAVIGATION & MARKSHEET PAGE (PHASE 1)
+   ========================================= */
+
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    padding: 8px 14px;
+    border: 1px solid #273651;
+    border-radius: 999px;
+    color: #cbd5e1 !important;
+    background: #111b31;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color 180ms ease, background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.nav-link:hover {
+    border-color: #38d9f5;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+}
+
+.nav-link.active {
+    border-color: #09c6e7e8;
+    background: #38d9f518;
+    color: #bee3ec !important;
+}
+
+.nav-link-accent {
+    border-color: #a78bfa66;
+    background: linear-gradient(135deg, #a78bfa22, #38d9f518);
+    color: #e2d9ff !important;
+}
+
+.nav-link-accent:hover,
+.nav-link-accent.active {
+    border-color: #a78bfa;
+    background: linear-gradient(135deg, #a78bfa38, #38d9f528);
+    color: #ffffff !important;
+}
+
+.brand-logo-left {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.header-brand-logo {
+    height: 50px;
+    width: auto;
+    max-width: 290px;
+    object-fit: contain;
+    border-radius: 10px;
+    mix-blend-mode: lighten;
+    transition: transform 180ms ease;
+}
+
+.brand-logo-left:hover .header-brand-logo {
+    transform: translateY(-1px);
+}
+
+/* Override legacy light-mint form rules from style.css on the marksheet page */
+.marksheet-form {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin-top: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.marksheet-form label {
+    color: #e3edfc !important;
+    margin-top: 0 !important;
+}
+
+.marksheet-form .field-help {
+    color: #92a4bf !important;
+    font-size: 12px;
+    margin: 6px 0 0;
+}
+
+.file-input-box {
+    padding: 12px 14px !important;
+    border: 1px dashed #38d9f575 !important;
+    border-radius: 12px !important;
+    background: #0a1223 !important;
+    color: #e2e8f0 !important;
+    cursor: pointer;
+}
+
+.file-input-box:hover {
+    border-color: #38d9f5 !important;
+    background: #0d192c !important;
+}
+
+.file-input-box::file-selector-button {
+    margin-right: 12px;
+    padding: 8px 14px;
+    border: 1px solid #38d9f555;
+    border-radius: 8px;
+    background: #12384b;
+    color: #38d9f5;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.alert-success {
+    border-color: #4adea554;
+    background: #122b2c;
+}
+
+.alert-success strong {
+    color: #4adea5 !important;
+}
+
+@media (max-width: 580px) {
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header-nav {
+        width: 100%;
+    }
+}

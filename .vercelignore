@@ -1,0 +1,10 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+screenshots/
+data/
+train_model.py
+data_inspection.py
+*.pages

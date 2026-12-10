@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statement of Marks - {{ student.prn }}</title>
+    <style>
+        /* Screen Wrapper (matches app's dark navy/cyan/purple theme) */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #0b1120;
+            color: #f8fafc;
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            padding: 24px 16px 48px;
+        }
+
+        .action-bar {
+            max-width: 210mm;
+            margin: 0 auto 20px;
+            padding: 14px 20px;
+            background: #111827;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .action-bar-info {
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+
+        .action-bar-info strong {
+            color: #38bdf8;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 9px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 7px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: opacity 0.15s ease;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn-print {
+            background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+            color: #ffffff;
+        }
+
+        .btn-back {
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+        }
+
+        .status-pill {
+            display: inline-block;
+            margin-left: 8px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status-pass {
+            background: rgba(16, 185, 129, 0.18);
+            color: #34d399;
+            border: 1px solid rgba(52, 211, 153, 0.4);
+        }
+
+        .status-alert {
+            background: rgba(239, 68, 68, 0.18);
+            color: #f87171;
+            border: 1px solid rgba(248, 113, 113, 0.4);
+        }
+
+        /* Official A4 Sheet */
+        /* Official A4 Sheet */
+        .a4-sheet {
+            width: 210mm;
+            height: 297mm;
+            margin: 0 auto;
+            background: #ffffff;
+            color: #000000;
+            padding: 10mm 14mm;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sheet-border {
+            border: 1.5px solid #000000;
+            padding: 12px 15px 14px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Header Section */
+        .college-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1.5px solid #000000;
+        }
+
+        .college-logo {
+            width: 68px;
+            height: 68px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .college-titles {
+            flex: 1;
+            text-align: center;
+        }
+
+        .college-titles h1 {
+            font-size: 14.5px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            line-height: 1.35;
+            text-transform: uppercase;
+        }
+
+        .college-titles h2 {
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.35;
+            text-transform: uppercase;
+        }
+
+        .college-titles h3 {
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.35;
+            text-transform: uppercase;
+        }
+
+        /* Student Metadata Grid (auto-adjusts to any full name length) */
+        /* Student Metadata Grid */
+        .student-details {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            font-size: 11px;
+            table-layout: auto;
+        }
+
+        .student-details td {
+            border: 1px solid #000000;
+            padding: 4.5px 8px;
+            vertical-align: middle;
+        }
+
+        .detail-label {
+            font-weight: 700;
+            background-color: #f4f4f5;
+            white-space: nowrap;
+            width: 1%;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            overflow-wrap: break-word;
+            word-break: break-word;
+        }
+
+        /* Subject Marks Table */
+        /* Subject Marks Table */
+        .marks-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10.5px;
+            margin-bottom: 10px;
+        }
+
+        .marks-table th,
+        .marks-table td {
+            border: 1px solid #000000;
+            padding: 5px 7px;
+        }
+
+        .marks-table th {
+            background-color: #e4e4e7;
+            font-weight: 700;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .col-sr {
+            width: 8%;
+            text-align: center;
+        }
+
+        .col-code {
+            width: 20%;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .col-name {
+            width: 48%;
+            text-align: left;
+        }
+
+        .col-credit {
+            width: 12%;
+            text-align: center;
+        }
+
+        .col-grade {
+            width: 12%;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        /* Current Semester Performance Table */
+        .performance-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11.5px;
+            margin-top: 6px;
+        }
+
+        .performance-table th,
+        .performance-table td {
+            border: 1px solid #000000;
+            padding: 7px 10px;
+            text-align: center;
+        }
+
+        .perf-banner {
+            background-color: #e4e4e7;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        .perf-subhead {
+            background-color: #f4f4f5;
+            font-weight: 700;
+            width: 25%;
+        }
+
+        .perf-val {
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        /* Signature Footer */
+        /* Signature Footer */
+        .signature-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 28px;
+            padding: 0 28px 4px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .sig-block {
+            text-align: center;
+            min-width: 120px;
+            border-top: 1px solid #000000;
+            padding-top: 5px;
+        }
+
+        /* Exact A4 Print Styling */
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+
+        @media print {
+            html, body {
+                width: 210mm;
+                height: 297mm;
+                background: #ffffff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                overflow: hidden !important;
+            }
+
+            .action-bar {
+                display: none !important;
+            }
+
+            .a4-sheet {
+                width: 210mm;
+                height: 297mm;
+                margin: 0;
+                padding: 10mm 14mm;
+                box-shadow: none !important;
+                page-break-after: avoid;
+                break-after: avoid;
+            }
+
+            .sheet-border {
+                height: 100%;
+                min-height: unset !important;
+            }
+
+            .marks-table th,
+            .detail-label,
+            .perf-banner,
+            .perf-subhead {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="action-bar-info">
+            Generated Marksheet for <strong>{{ student.student_name or student.prn }}</strong> (PRN: {{ student.prn }})
+            <span class="status-pill {{ 'status-pass' if student.result == 'PASS' else 'status-alert' }}">
+                {{ student.result }}
+            </span>
+        </div>
+        <div class="action-buttons">
+            <a href="{{ url_for('marksheet') }}" class="btn btn-back">&larr; Back to Upload</a>
+            <button type="button" class="btn btn-print" onclick="printMarksheet()">Print / Save A4 PDF</button>
+        </div>
+
+    <div class="a4-sheet">
+        <div class="sheet-border">
+            <div>
+                <!-- Institute Header -->
+                <div class="college-header">
+                    <img
+                        src="{{ url_for('static', filename='images/mpgi_logo.png') }}"
+                        alt="Institute Logo"
+                        class="college-logo"
+                        onerror="this.style.display='none'"
+                    >
+                    <div class="college-titles">
+                        {% for line in header_lines %}
+                            {% if loop.index == 1 %}
+                                <h1>{{ line }}</h1>
+                            {% elif loop.index == 2 %}
+                                <h2>{{ line }}</h2>
+                            {% else %}
+                                <h3>{{ line }}</h3>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Student Info Table -->
+                <table class="student-details">
+                    <tr>
+                        <td class="detail-label">NAME:</td>
+                        <td class="detail-value">{{ student.student_name }}</td>
+                    </tr>
+                    <tr>
+                        <td class="detail-label">PRN:</td>
+                        <td class="detail-value">{{ student.prn }}</td>
+                    </tr>
+                    <tr>
+                        <td class="detail-label">CLASS:</td>
+                        <td class="detail-value">{{ display_class }}</td>
+                    </tr>
+                    <tr>
+                        <td class="detail-label">SEM:</td>
+                        <td class="detail-value">{{ display_sem }}</td>
+                    </tr>
+                </table>
+
+                <!-- 11-Subject Marks Table -->
+                <table class="marks-table">
+                    <thead>
+                        <tr>
+                            <th class="col-sr">SR. NO.</th>
+                            <th class="col-code">SUBJECT CODE</th>
+                            <th class="col-name">SUBJECT NAME</th>
+                            <th class="col-credit">CREDIT</th>
+                            <th class="col-grade">GRADE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for subj in student.subjects %}
+                        <tr>
+                            <td class="col-sr">{{ loop.index }}</td>
+                            <td class="col-code">{{ subj.subject_code }}</td>
+                            <td class="col-name">{{ subj.subject_name }}</td>
+                            <td class="col-credit">{{ subj.credits }}</td>
+                            <td class="col-grade">{{ subj.grade }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <!-- Current Semester Performance -->
+                <table class="performance-table">
+                    <thead>
+                        <tr>
+                            <th colspan="4" class="perf-banner">CURRENT SEMESTER PERFORMANCE</th>
+                        </tr>
+                        <tr>
+                            <th class="perf-subhead">CREDITS</th>
+                            <th class="perf-subhead">TOTAL CREDITS</th>
+                            <th class="perf-subhead">RESULT</th>
+                            <th class="perf-subhead">SGPA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                     <tr>
+                         <td class="perf-val">{{ "%.2f"|format(student.earned_credits) }}</td>
+                         <td class="perf-val">{{ "%.2f"|format(student.total_credits) }}</td>
+                         <td class="perf-val">{{ student.result }}</td>
+                         <td class="perf-val">{{ student.sgpa }}</td>
+                     </tr>
+                 </tbody>
+                </table>
+            </div>
+
+            <!-- Signatures -->
+            <div class="signature-row">
+                <div class="sig-block">HOD</div>
+                <div class="sig-block">PRINCIPAL</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function printMarksheet() {
+            const originalTitle = document.title;
+            document.title = "Marksheet_{{ student.prn }}";
+            window.print();
+            setTimeout(() => {
+                document.title = originalTitle;
+            }, 500);
+        }
+    </script>
+</body>
+</html>
